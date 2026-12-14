@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lazyel-radar",
+  "displayName": "Lazyel Radar",
+  "version": "0.1.0",
+  "description": "/radar <질문>: 주간 AI 기술 레이더(5개국 Top 20, 글로벌 100선)를 조회한다. Weekly AI tech radar lookup; a Lazyel add-on that also runs alone.",
+  "suggestedPrompts": [
+    "/radar 한국 Top 20을 보여 줘",
+    "/radar deepseek와 맞는 도구를 찾아 줘",
+    "/radar fastmcp 도입 방법을 알려 줘"
+  ],
+  "skills": "./skills",
+  "author": { "name": "ezbitbot-boop", "url": "https://github.com/ezbitbot-boop" },
+  "license": "MIT",
+  "keywords": ["lazyel", "radar", "leaderboard", "ai-tools", "korean"],
+  "extensions": {
+    "lazyel": { "contract": 1, "manifest": "./lazyel.addon.json" }
+  }
+}

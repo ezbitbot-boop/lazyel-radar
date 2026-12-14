@@ -1,0 +1,24 @@
+{
+  "task_kinds": {
+    "lookup": {
+      "signals": { "keywords": ["기술 레이더", "테크 레이더", "tech radar", "lazyel-radar"] },
+      "role": "lookup"
+    },
+    "refresh": {
+      "signals": { "keywords": ["레이더 갱신", "레이더 자료 갱신", "radar refresh"] },
+      "role": "refresh"
+    }
+  },
+  "roles": {
+    "lookup": {
+      "tier": "flash",
+      "level": "low",
+      "rule": "순위와 수치는 lazyel-radar search 출력에서만 옮기고 갱신 시각을 함께 적는다."
+    },
+    "refresh": {
+      "tier": "flash",
+      "level": "high",
+      "rule": "갱신은 lazyel-radar check 영수증이 남고 lazyel-radar report가 확인됨일 때만 끝났다고 한다. push는 사람이 한다."
+    }
+  }
+}

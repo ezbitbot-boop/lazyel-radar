@@ -1,0 +1,84 @@
+name: Weekly lazyel-radar Sync & Leaderboard
+
+on:
+  schedule:
+    # Every Monday at 00:00 UTC (09:00 KST)
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: weekly-lazyel-radar-sync
+  cancel-in-progress: true
+
+jobs:
+  sync-metrics-and-rank:
+    # 예약 실행은 저장소 변수 LAZYEL_RADAR_SYNC가 on일 때만 돈다. 복사본이나 새 저장소에서는
+    # 꺼져 있어서 저절로 push하지 않는다. 사람이 누르는 workflow_dispatch는 변수 없이도 돈다.
+    if: github.event_name == 'workflow_dispatch' || vars.LAZYEL_RADAR_SYNC == 'on'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Update Repository Metrics & Assign Rankings
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/update_metrics.py
+
+      - name: Discover Emerging Trending AI Repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/discover_trending.py
+
+      - name: Regenerate README with Dynamic Leaderboard
+        run: |
+          python scripts/generate_global_readme.py
+
+      - name: Completion gate (data rules + README matches data; writes a receipt)
+        run: |
+          python bin/lazyel-radar check
+
+      - name: Build unavailable-repo cleanup report
+        run: |
+          python scripts/report_unavailable.py --json-out removal_candidates.json --md-out removal_issue.md
+
+      - name: File cleanup issue for persistent 404 repos
+        if: hashFiles('removal_candidates.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create radar-cleanup --description "Automated lazyel-radar cleanup tracking" --color E99695 --force || true
+          open_count=$(gh issue list --label radar-cleanup --state open --json number --jq 'length')
+          if [ "$open_count" -eq 0 ]; then
+            gh issue create --title "lazyel-radar cleanup: unavailable repositories" --label radar-cleanup --body-file removal_issue.md
+          else
+            echo "An open radar-cleanup issue already exists — skipping to avoid duplicates."
+          fi
+
+      - name: Commit and Push Changes
+        run: |
+          # 영수증이 확인됨이 아니거나, 확인한 뒤에 자료나 README가 바뀌었으면 여기서 멈춘다.
+          python bin/lazyel-radar report
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ README.md
+          if git diff --staged --quiet; then
+            echo "No changes detected. Skipping commit."
+          else
+            git commit -m "chore(radar): weekly update of global AI metrics and leaderboard [skip ci]"
+            git push origin main
+          fi

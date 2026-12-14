@@ -1,0 +1,14 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://api.github.com/repos/ollama/this-repo-does-not-exist-lazyel-radar-fixture",
+  "auth": "none"
+ },
+ "recorded_at": "2026-12-10",
+ "status": 404,
+ "body": {
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository",
+  "status": "404"
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "contract": 1,
+  "source": "Lazyel core contract/ (core 0.1.0, commit eba86384427a2140abb2c8dbe844d2b348b21867)",
+  "sha256": {
+    "addon.schema.json": "c43105eadfad490335b6c749119128ce5778049b8cf135d8cd7f058de288e25d",
+    "plugin.schema.json": "3bde6f7666dba9efe5cab38ee5d496a4d956ce7f3a0eee9e0cea1d04c7b57bce",
+    "routing.schema.json": "b2b647a62cef2ef24e915374530a6658c9c75f085c6ba39d2294e6a64bb6337f"
+  }
+}

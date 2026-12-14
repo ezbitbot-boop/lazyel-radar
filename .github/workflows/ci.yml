@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Unit tests (score, ranking, 404 exclusion, README snapshot)
+        run: python -m pytest tests/ -q
+      - name: Compile check (all scripts)
+        run: python -m compileall -q scripts/
+      - name: Data schema validation
+        run: python scripts/validate_data.py
+      - name: Lazyel add-on contract (manifests, always-on budget, pinned schemas)
+        run: python bin/lazyel-radar doctor

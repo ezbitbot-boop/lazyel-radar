@@ -1,0 +1,105 @@
+{
+  "last_searched_at": "2026-11-30 07:22:11 UTC",
+  "total_emerging": 9,
+  "candidates": [
+    {
+      "name": "rea",
+      "full_name": "morluto/rea",
+      "github": "https://github.com/morluto/rea",
+      "stars": 483769,
+      "forks": 117340,
+      "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "language": "TypeScript",
+      "pushed_at": "2026-11-30T07:19:13Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "ECC",
+      "full_name": "affaan-m/ECC",
+      "github": "https://github.com/affaan-m/ECC",
+      "stars": 313173,
+      "forks": 45979,
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "language": "JavaScript",
+      "pushed_at": "2026-11-30T04:56:54Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "firecrawl",
+      "full_name": "firecrawl/firecrawl",
+      "github": "https://github.com/firecrawl/firecrawl",
+      "stars": 213188,
+      "forks": 11328,
+      "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+      "language": "TypeScript",
+      "pushed_at": "2026-11-29T19:41:16Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "open-webui",
+      "full_name": "open-webui/open-webui",
+      "github": "https://github.com/open-webui/open-webui",
+      "stars": 159841,
+      "forks": 23198,
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "language": "Svelte",
+      "pushed_at": "2026-11-27T16:00:01Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "JavaGuide",
+      "full_name": "Snailclimb/JavaGuide",
+      "github": "https://github.com/Snailclimb/JavaGuide",
+      "stars": 159716,
+      "forks": 46084,
+      "description": "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发",
+      "language": "JavaScript",
+      "pushed_at": "2026-11-27T13:17:09Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "play-ht-pro-2026",
+      "full_name": "shashanks44/play-ht-pro-2026",
+      "github": "https://github.com/shashanks44/play-ht-pro-2026",
+      "stars": 111,
+      "forks": 1,
+      "description": "Play Ht Pro 2026 for Windows 10/11. Generates realistic text to speech from scripts, fine tunes voice pitch and emotion, and exports audio files for videos, podcasts and narration projects.",
+      "language": "Rust",
+      "pushed_at": "2026-11-28T17:17:10Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "fakeyou-pro",
+      "full_name": "YashRamirez/fakeyou-pro",
+      "github": "https://github.com/YashRamirez/fakeyou-pro",
+      "stars": 108,
+      "forks": 1,
+      "description": "Fakeyou Pro for Windows 10/11. Generates realistic AI voiceovers and text-to-speech clips from typed scripts, letting creators narrate videos, podcasts and game characters with dozens of built-in voices and languages.",
+      "language": "Rust",
+      "pushed_at": "2026-11-28T17:16:37Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "voite",
+      "full_name": "locvel/voite",
+      "github": "https://github.com/locvel/voite",
+      "stars": 102,
+      "forks": 1,
+      "description": "Offline-first encrypted voice recorder and diary with local speech-to-text transcription",
+      "language": "Dart",
+      "pushed_at": "2026-11-27T19:38:29Z",
+      "discovered_at": "2026-11-30"
+    },
+    {
+      "name": "aura",
+      "full_name": "kyutai-labs/aura",
+      "github": "https://github.com/kyutai-labs/aura",
+      "stars": 65,
+      "forks": 7,
+      "description": "AURA is a 1.3B speech-to-video generative model that runs in real time on a single H100 GPU at 576px resolution.",
+      "language": "Python",
+      "pushed_at": "2026-11-23T15:59:29Z",
+      "discovered_at": "2026-11-30"
+    }
+  ]
+}
